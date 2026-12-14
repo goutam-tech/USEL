@@ -7,6 +7,23 @@ and this project adheres to [Semantic Versioning](https://semver.org/).
 
 ## [Unreleased]
 
+## [1.1.3] - 2026-12-14
+
+### Added
+- MkDocs configuration and API pages for the Schrödinger, Dirac, Maxwell and Black-Scholes packages.
+- `test` optional dependency group.
+
+### Changed
+- `pytest` is no longer a runtime dependency.
+- Updated Pillow to fix known vulnerabilities.
+- CI runs `pip-audit` and no longer lists Python 3.10.
+- Website and README now describe only implemented features.
+
+### Fixed
+- `Matrix` no longer discards the imaginary part of complex data, including complex eigenvectors.
+- README quickstart parameters and expected output.
+- Misspelled Schrödinger example filenames.
+
 ## [1.1.2] - 2026-10-25
 
 ### Added

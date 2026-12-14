@@ -1,4 +1,3 @@
-
 cff-version: 1.2.0
 message: "If you use USEL in academic work, please cite this software."
 title: "USEL: Unified Scientific Equation Library"
@@ -8,3 +7,4 @@ authors:
 type: software
 repository-code: "https://github.com/goutam-tech/usel"
 license: MIT
+version: "1.1.3"

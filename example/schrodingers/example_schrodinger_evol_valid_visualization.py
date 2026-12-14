@@ -26,6 +26,8 @@ def main():
 
     evolved_states = evolve(psi0, H, dt=0.001, steps=100, dx=grid.dx, boundary=DirichletBoundary())
 
+    print("Energy:", energies[0])
+
     print("Evolution shape:", evolved_states.shape)
 
     print("Probability conserved:", check_probability_conservation(evolved_states, grid.dx))

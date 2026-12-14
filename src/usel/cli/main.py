@@ -14,6 +14,7 @@ from __future__ import annotations
 
 import argparse
 import importlib
+import importlib.util
 import platform
 import subprocess
 import sys
@@ -97,6 +98,9 @@ def _cmd_config(args: argparse.Namespace) -> int:
 
 
 def _cmd_test(args: argparse.Namespace) -> int:
+    if importlib.util.find_spec("pytest") is None:
+        print("[FAIL] pytest is not installed. Install it with: pip install usel[test]")
+        return 1
     cmd = [sys.executable, "-m", "pytest"]
     if args.path:
         cmd.append(args.path)

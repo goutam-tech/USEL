@@ -24,15 +24,19 @@ class Matrix:
         A 2D array-like structure (list of lists, tuple of tuples, or
         ``numpy.ndarray``) representing the matrix entries.
     dtype:
-        Optional NumPy dtype override. Defaults to ``float64``.
+        Optional NumPy dtype override. Defaults to ``complex128`` for complex input
+        and ``float64`` otherwise.
     """
 
     __slots__ = ("_data",)
 
     def __init__(
-        self, data: Iterable[Iterable[float]] | np.ndarray, dtype: type = np.float64
+        self, data: Iterable[Iterable[complex]] | np.ndarray, dtype: type | None = None
     ) -> None:
-        array = np.array(data, dtype=dtype)
+        array = np.array(data)
+        if dtype is None:
+            dtype = np.complex128 if np.iscomplexobj(array) else np.float64
+        array = array.astype(dtype)
         if array.ndim != 2:
             raise MatrixError(f"Matrix data must be 2-dimensional, got {array.ndim}D input")
         self._data = array
@@ -122,15 +126,15 @@ class Matrix:
         except np.linalg.LinAlgError as exc:
             raise MatrixError("Matrix is singular and cannot be inverted") from exc
 
-    def determinant(self) -> float:
+    def determinant(self) -> float | complex:
         """Return the determinant of a square matrix."""
         if not self.is_square:
             raise MatrixError("Determinant is only defined for square matrices")
-        return float(np.linalg.det(self._data))
+        return np.linalg.det(self._data).item()
 
-    def trace(self) -> float:
+    def trace(self) -> float | complex:
         """Return the sum of the diagonal elements."""
-        return float(np.trace(self._data))
+        return np.trace(self._data).item()
 
     def norm(self, ord: str | int | None = "fro") -> float:  # noqa: A002 - mirrors numpy API
         """Return a matrix norm. Defaults to the Frobenius norm."""

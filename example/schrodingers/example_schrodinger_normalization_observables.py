@@ -25,6 +25,8 @@ def main():
 
     psi = states[:, 0]
 
+    print("Energy:", energies[0])
+
     # Normalize
 
     psi = normalize(psi, grid.dx)

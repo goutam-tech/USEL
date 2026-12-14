@@ -9,7 +9,7 @@ electromagnetics:
 - FFT based frequency analysis
 - Schrödinger equation solvers (bound states, wave-packet propagation)
 - Dirac equation solvers (relativistic spinors, Pauli/Dirac matrices)
-- Maxwell equation solvers (2D FDTD, electrostatics)
+- Maxwell equation solvers (symbolic electromagnetics with SymPy)
 - Random number and matrix generation
 - Configuration, IO, logging, and validation utilities
 - A command line interface (``usel``)
@@ -17,6 +17,6 @@ electromagnetics:
 
 from __future__ import annotations
 
-__version__ = "1.1.2"
+__version__ = "1.1.3"
 __license__ = "MIT"
 __all__ = ["__version__", "__license__"]

@@ -12,3 +12,13 @@ wheels/
 .vscode
 .vs
 USEL.pyproj
+*.pyc
+*.pyo
+*.pyd
+
+# Coverage and docs output
+.coverage
+.coverage.*
+coverage.xml
+htmlcov/
+site/

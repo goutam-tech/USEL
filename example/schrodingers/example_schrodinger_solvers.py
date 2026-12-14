@@ -14,6 +14,8 @@ def main():
 
     print("Energy:", energies[0])
 
+    print("States:", states[0])
+
     print("Finite difference OK")
 
 

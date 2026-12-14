@@ -36,7 +36,7 @@ cd usel
 pip install -e ".[dev]"
 ```
 
-**Option 3: Install from PyPI (when published)**
+**Option 3: Install from PyPI**
 ```bash
 pip install usel
 ```
@@ -47,7 +47,7 @@ uv run usel doctor
 # Expected: All checks passed. usel is ready to use.
 
 uv run usel version
-# Expected: usel version 1.1.0
+# Expected: usel version 1.1.3
 
 uv run python -c "from usel.math import Matrix; print(Matrix.identity(3))"
 # Expected: 3x3 identity matrix printed
@@ -64,7 +64,7 @@ import numpy as np
 from usel.schrodinger import SchrodingerSolver, gaussian_wavepacket
 
 # Define spatial grid and harmonic potential V(x) = 0.5 * x^2
-x = np.linspace(-8, 8, 512)
+x = np.linspace(-8, 8, 2048)
 V = 0.5 * x**2
 
 solver = SchrodingerSolver(x, V)
@@ -79,7 +79,7 @@ for i in range(6):
 
 # 2. Time-evolve a Gaussian wave packet
 psi0 = gaussian_wavepacket(x, x0=-3.0, sigma=0.5, k0=5.0)
-td = solver.solve_time_dependent(psi0, t_end=1.0, dt=0.02)
+td = solver.solve_time_dependent(psi0, t_end=1.0, dt=0.002)
 
 print(f"\nProbability conservation: initial={td.norm[0]:.6f}, final={td.norm[-1]:.6f}")
 print(f"<x> initial: {td.expectation_x(0):.4f}, <x> final: {td.expectation_x(-1):.4f}")
@@ -130,17 +130,22 @@ Probability conservation: initial=1.000000, final=1.000000
 
 ## Planned Features (Not Yet Implemented)
 
-The following are **planned for future releases** and are **not available in v1.1**:
+The following are planned and **not available in v1.1**:
 
-| Module | Planned Version | Description |
-|--------|----------------|-------------|
-| Quantum circuits/gates/qubits | v2.0+ | Quantum information toolkit |
-| Machine learning integration | v3.0+ | Neural networks, differentiable physics |
-| GPU/cloud computing | v3.0+ | CUDA/ROCm backends, distributed computing |
-| Chemistry simulation | v4.0+ | Molecular dynamics, electronic structure |
-| 2D/3D Schrödinger/Maxwell | v4.0+ | Higher-dimensional PDE solvers |
+| Milestone | Description |
+|-----------|-------------|
+| Wave equation | Finite-difference wave solver, acoustic and electromagnetic waves |
+| PDE framework | Heat, diffusion and Poisson equations, boundary-value problems |
+| Nonlinear dynamics | Nonlinear ODE/PDE models, bifurcation and chaos analysis |
+| Tensor calculus | Metrics, Christoffel symbols, curvature tensors |
+| Quantum chromodynamics | SU(3) gauge fields on a lattice (long term) |
 
-> **Note:** The roadmap in earlier versions listed some of these under specific version numbers. The current roadmap is under revision. See [CHANGELOG.md](CHANGELOG.md) and [GitHub Issues](https://github.com/goutam-tech/usel/issues) for the latest planning.
+## Architectural Non-Goals
+
+- No quantum circuit or gate simulation
+- No bundled machine-learning models or weights
+- No GPU or CUDA dependency
+- No cloud subscriptions, API keys or telemetry
 
 ---
 
@@ -184,13 +189,13 @@ uv run python example/schrodingers/example_schrodinger_harmonic_oscillator.py
 uv run python example/schrodingers/example_schrodinger_quantum_tunneling.py
 
 # Normalization & observables
-uv run python example/schrodingers/example_schrondinger_normalization_observables.py
+uv run python example/schrodingers/example_schrodinger_normalization_observables.py
 
 # Time evolution, validation & visualization
-uv run python example/schrodingers/example_schrondinger_evol_valid_visualization.py
+uv run python example/schrodingers/example_schrodinger_evol_valid_visualization.py
 
 # Solvers comparison
-uv run python example/schrodingers/example_schrondinger_solvers.py
+uv run python example/schrodingers/example_schrodinger_solvers.py
 ```
 
 ### Dirac Equation (`example/dirac/`)
@@ -607,7 +612,7 @@ call_mc = monte_carlo_call_price(100, 100, 0.05, 0.2, 1.0, n_paths=10000)
 | SymPy | ≥ 1.12 |
 | PyYAML | ≥ 6.0 |
 | TOML | ≥ 0.10.2 |
-| Matplotlib | ≥ 3.8 (for visualization examples) |
+| Matplotlib | ≥ 3.11.2 |
 | pytest | ≥ 9.1.1 (dev) |
 
 **Dev dependencies:** `ruff`, `black`, `mypy`, `pytest-cov`
@@ -625,7 +630,7 @@ call_mc = monte_carlo_call_price(100, 100, 0.05, 0.2, 1.0, n_paths=10000)
 | **OS** | Windows 10+, Linux (glibc ≥ 2.28), macOS 11+ |
 
 **Known Limitations:**
-- **1D only**: Schrödinger, Dirac, and Maxwell solvers operate in 1D spatial dimension
+- **1D only**: Schrödinger and Dirac solvers operate in one spatial dimension (Maxwell is symbolic)
 - **No GPU acceleration**: All computation runs on CPU via NumPy/SciPy
 - **SymPy performance**: Maxwell symbolic operations can be slow for complex expressions
 - **No distributed computing**: Single-process only; no MPI or multi-node support
@@ -647,7 +652,7 @@ call_mc = monte_carlo_call_price(100, 100, 0.05, 0.2, 1.0, n_paths=10000)
 
 **Serve docs locally:**
 ```bash
-uv run mkdocs serve
+uv run --group docs mkdocs serve
 # Open http://127.0.0.1:8000
 ```
 
@@ -662,7 +667,6 @@ cd usel
 ./scripts/setup_dev_env.sh
 # Or manually:
 uv sync --group dev
-uv run pre-commit install
 ```
 
 ### Quality Gates
@@ -866,7 +870,7 @@ If you use USEL in academic work, please cite:
 @software{usel2025,
   title = {USEL: Unified Scientific Equation Library},
   author = {Gotur, Goutam Parashuram and Raaghavindhra, K R},
-  version = {1.1.0},
+  version = {1.1.3},
   year = {2025},
   url = {https://github.com/goutam-tech/usel},
   license = {MIT}
