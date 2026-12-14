@@ -301,11 +301,13 @@ def main() -> None:
 
         print(
             (
-                f"  dense: {dense_runtime:.6f}s | "
-                f"sparse: {sparse_runtime:.6f}s | "
-                f"speedup: {speedup:.2f}x"
-                if speedup is not None
-                else f"  dense: {dense_runtime:.6f}s | sparse: {sparse_runtime:.6f}s",
+                (
+                    f"  dense: {dense_runtime:.6f}s | "
+                    f"sparse: {sparse_runtime:.6f}s | "
+                    f"speedup: {speedup:.2f}x"
+                    if speedup is not None
+                    else f"  dense: {dense_runtime:.6f}s | sparse: {sparse_runtime:.6f}s"
+                ),
             ),
             flush=True,
         )
