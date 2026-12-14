@@ -136,9 +136,9 @@ class Matrix:
         """Return the sum of the diagonal elements."""
         return np.trace(self._data).item()
 
-    def norm(self, ord: str | int | None = "fro") -> float:  # noqa: A002 - mirrors numpy API
+    def norm(self, order: str | int | None = "fro") -> float:
         """Return a matrix norm. Defaults to the Frobenius norm."""
-        return float(np.linalg.norm(self._data, ord=ord))
+        return float(np.linalg.norm(self._data, ord=order))
 
     def decompose_lu(self) -> tuple[Matrix, Matrix, Matrix]:
         """LU decomposition. Returns (P, L, U) such that P @ A = L @ U."""
