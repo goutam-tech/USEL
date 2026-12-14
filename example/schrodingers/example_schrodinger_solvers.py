@@ -13,7 +13,7 @@ def main():
     energies, states = solve(grid, V)
 
     print("Energy:", energies[0])
-    
+
     print("States:", states[0])
 
     print("Finite difference OK")
