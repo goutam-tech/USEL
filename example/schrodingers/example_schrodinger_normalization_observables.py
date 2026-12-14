@@ -24,6 +24,8 @@ def main():
     energies, states = solve_energy_levels(H, 3)
 
     psi = states[:, 0]
+    
+    print("Energy:", energies[0])
 
     # Normalize
 
