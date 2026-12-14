@@ -1,0 +1,47 @@
+site_name: USEL
+
+site_url: https://goutam-tech.github.io/usel/
+repo_url: https://github.com/goutam-tech/usel
+
+theme:
+  name: material
+
+plugins:
+  - search
+  - mkdocstrings:
+      handlers:
+        python:
+          paths: [src]
+          options:
+            docstring_style: numpy
+            show_root_heading: true
+
+markdown_extensions:
+  - pymdownx.snippets:
+      base_path: ["."]
+  - pymdownx.superfences
+
+nav:
+  - Home: index.md
+  - Architecture: architecture.md
+  - API:
+      - CLI: api/cli.md
+      - Config: api/config.md
+      - I/O: api/io.md
+      - Linear algebra: api/linalg.md
+      - Math: api/math.md
+      - Random: api/random.md
+      - Solvers: api/solvers.md
+      - Utils: api/utils.md
+      - Schrödinger: api/schrodinger.md
+      - Dirac: api/dirac.md
+      - Maxwell: api/maxwell.md
+      - Black-Scholes: api/black_scholes.md
+
+  - Developer guide: developer_guide.md
+
+  - Contributing: contributing.md
+
+  - Changelog: changelog.md
+
+  - Sparse methods: sparse-methods-decision.md

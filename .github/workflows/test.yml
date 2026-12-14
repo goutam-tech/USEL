@@ -57,13 +57,23 @@ jobs:
       - name: Compile Python files
         run: uv run python -m compileall src tests example
 
-      - name: Smoke-test runnable maths examples
+      - name: Smoke-test all runnable examples
+        shell: bash
+        env:
+          MPLBACKEND: Agg
+          PYTHONUTF8: "1"
         run: |
-          uv run python example/maths/example_numerical_integration.py
-          uv run python example/maths/example_ode_solver.py
-          uv run python example/maths/example_matrix_multiplication.py
+          for file in example/*/*.py; do
+            echo "Running $file"
+            uv run python "$file"
+          done
+
       - name: Run tests
         run: uv run pytest -v
-
+      
+      - name: Audit dependencies
+        if: runner.os == 'Linux'
+        run: uv run pip-audit --desc on
+        
       - name: Build package
         run: uv build

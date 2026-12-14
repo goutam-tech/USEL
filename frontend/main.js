@@ -1,5 +1,5 @@
 /**
- * USEL - Universal Scientific Engineering Library
+ * USEL - Unified Scientific Equation Library
  * Client-Side Interactive Engine (Pure Vanilla HTML5 / CSS3 / JavaScript)
  */
 
@@ -345,11 +345,13 @@ function initCodeRunner() {
       execLogGap.textContent = gap.toFixed(6);
     }
     if (execLogResidual) {
-      execLogResidual.textContent = '0.000e+00';
+      execLogResidual.textContent = Math.hypot(
+        a * vec0_x + b * vec0_y - lambda1 * vec0_x,
+        c * vec0_x + d * vec0_y - lambda1 * vec0_y
+      ).toExponential(3);
     }
     if (execLogTime) {
-      const ms = (0.10 + Math.random() * 0.08).toFixed(2);
-      execLogTime.textContent = `${ms} ms`;
+      execLogTime.textContent = 'preview';
     }
   }
 
@@ -377,17 +379,17 @@ function initCodeRunner() {
       const b = a12Input?.value || '1.0';
       const c = a21Input?.value || '1.0';
       const d = a22Input?.value || '2.0';
-      const code = `from usel.math import matrix
-from usel.linalg import eigenvalues
+      const code = `from usel.math import Matrix
+from usel.linalg import eigenvectors
 
-A = matrix([
+A = Matrix([
     [${a}, ${b}],
     [${c}, ${d}]
 ])
 
-values, vectors = eigenvalues(A)
+values, vectors = eigenvectors(A)
 print("Eigenvalues:", values)
-print("Ground state:", vectors[:, 0])`;
+print("First eigenvector:", vectors.data[:, 0])`;
 
       navigator.clipboard.writeText(code).then(() => {
         const copyLabel = document.getElementById('copy-code-label');
@@ -421,12 +423,12 @@ function initDiagnosticTerminal() {
           <span>usel doctor</span>
         </div>
         <div class="mt-2 pl-4 border-l-2 border-emerald-500/50 space-y-1 text-zinc-600 text-[11px]">
-          <div>[✓] Python 3.12.2 (CPython x86_64 target)</div>
-          <div>[✓] CPU SIMD: AVX-512 extensions active (16 ZMM vector registers)</div>
-          <div>[✓] System Memory: 16.0 GB Total • 11.4 GB Free (Compliant with 8 GB budget)</div>
-          <div>[✓] BLAS Backend: OpenBLAS 0.3.26 with SIMD dispatch</div>
-          <div>[✓] IEEE-754 Precision: Machine epsilon ε = 2.220446049250313e-16 verified</div>
-          <div class="text-emerald-700 pt-1 font-bold">→ 5/5 checks passed. Environment is fully optimized for USEL simulations.</div>
+          <div>Running usel environment check...</div>
+          <div>[OK] Python version 3.12 &gt;= 3.11</div>
+          <div>[OK] Dependency 'numpy' is importable</div>
+          <div>[OK] Dependency 'scipy' is importable</div>
+          <div>[OK] Dependency 'sympy' is importable</div>
+          <div class="text-emerald-700 pt-1 font-bold">All checks passed. usel is ready to use.</div>
         </div>
       </div>
       <div class="flex items-center gap-2 pt-2 text-zinc-950">
@@ -436,30 +438,17 @@ function initDiagnosticTerminal() {
     `;
   }
 
-  function runBenchmark(size) {
-    const floats = (size * size).toLocaleString();
+  function runBenchmark() {
     termBody.innerHTML = `
       <div>
         <div class="flex items-center gap-2 text-zinc-950 font-semibold">
           <span class="text-emerald-600 font-bold">$</span>
-          <span>usel benchmark --size ${size}</span>
+          <span>usel benchmark --size 200</span>
         </div>
         <div class="mt-2 pl-4 border-l-2 border-slate-200 space-y-1 text-zinc-600 text-[11px]">
-          <div>[*] Generating ${size}x${size} symmetric random matrix (Gaussian Orthogonal Ensemble)...</div>
-          <div>[*] Enforcing bit-for-bit deterministic seed = 0x5EED_C0DE...</div>
-          <div>[*] Running divide-and-conquer tridiagonal eigensolver...</div>
-          <div class="text-zinc-950 font-medium">
-            [+] Matrix Dimension: ${size} x ${size} (${floats} floats)
-          </div>
-          <div class="text-zinc-950 font-medium">
-            [+] Execution Time: <span class="text-emerald-700 font-bold">${(size === 200 ? 1.42 : 3.86)} seconds</span>
-          </div>
-          <div class="text-[11px] text-zinc-500">
-            Residual Norm ||AX - λX||_F: 2.11e-15 (Preserved Machine Epsilon)
-          </div>
-          <div class="text-emerald-700 pt-1 font-bold">
-            → Benchmark completed with 100% deterministic bit accuracy.
-          </div>
+          <div>Benchmarking 200x200 matrix multiplication...</div>
+          <div class="text-zinc-950 font-medium">Completed in 0.000601 seconds</div>
+          <div class="text-[11px] text-zinc-500">Sample output. Timing depends on your hardware.</div>
         </div>
       </div>
       <div class="flex items-center gap-2 pt-2 text-zinc-950">
@@ -470,7 +459,7 @@ function initDiagnosticTerminal() {
   }
 
   docBtn?.addEventListener('click', runDoctor);
-  benchBtn?.addEventListener('click', () => runBenchmark(200));
+  benchBtn?.addEventListener('click', () => runBenchmark());
 }
 
 // ====================================================
