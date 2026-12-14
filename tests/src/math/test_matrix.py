@@ -101,7 +101,6 @@ class TestMatrix:
 
     def test_norm(self):
         m = Matrix([[3, 4]])
-
         assert m.norm() == pytest.approx(5)
 
     def test_eigenvalues(self):
@@ -207,9 +206,7 @@ class TestMatrix:
 
     @staticmethod
     def test_norm_known_values():
-        # Frobenius norm of [[3, 4]] = sqrt(9 + 16) = 5
         assert Matrix([[3, 4]]).norm() == pytest.approx(5)
-        # 1-norm (max column sum) of [[1, 2], [3, 4]] = max(1+3, 2+4) = 6
         assert Matrix([[1, 2], [3, 4]]).norm(1) == pytest.approx(6)
-        # infinity-norm (max row sum) = max(1+2, 3+4) = 7
         assert Matrix([[1, 2], [3, 4]]).norm(np.inf) == pytest.approx(7)
+        assert Matrix([[3, 4]]).norm("fro") == pytest.approx(5)

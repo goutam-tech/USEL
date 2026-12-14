@@ -138,7 +138,7 @@ class Matrix:
 
     def norm(self, order: str | int | None = "fro") -> float:
         """Return a matrix norm. Defaults to the Frobenius norm."""
-        return float(np.linalg.norm(self._data, ord=ord))
+        return float(np.linalg.norm(self._data, ord=order))
 
     def decompose_lu(self) -> tuple[Matrix, Matrix, Matrix]:
         """LU decomposition. Returns (P, L, U) such that P @ A = L @ U."""
